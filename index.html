@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Tareas</title>
+    <style>
+        /* Basic styling for better presentation */
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 20px auto;
+            text-align: center;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        ul {
+            list-style-type: none;
+            padding: 0;
+        }
+        li {
+            background-color: #f9f9f9;
+            margin: 5px 0;
+            padding: 10px;
+            border: 1px solid #ddd;
+        }
+    </style>
+</head>
+<body>
+    <!-- Page title -->
+    <h1>Lista de Tareas</h1>
+    
+    <!-- Span to display the task counter, initialized to 0 -->
+    <p>Número de tareas: <span id="contador">0</span></p>
+    
+    <!-- Unordered list to hold task items -->
+    <ul id="lista-tareas"></ul>
+    
+    <!-- Button to trigger the add task function -->
+    <button onclick="agregarTarea()">Agregar Tarea</button>
+
+    <script>
+        // Global variable to keep track of the number of tasks
+        let contador = 0;
+
+        // Function to add a new task to the list
+        function agregarTarea() {
+            // Get reference to the unordered list by its ID
+            const listaTareas = document.getElementById('lista-tareas');
+            
+            // Create a new list item element
+            const nuevaTarea = document.createElement('li');
+            
+            // Increment the counter and assign text to the new list item
+            contador++;
+            nuevaTarea.textContent = `Tarea ${contador}`;
+            
+            // Append the new list item to the unordered list
+            listaTareas.appendChild(nuevaTarea);
+            
+            // Get reference to the counter span by its ID
+            const contadorSpan = document.getElementById('contador');
+            
+            // Update the counter span with the new count
+            contadorSpan.textContent = contador;
+        }
+    </script>
+</body>
+</html>
